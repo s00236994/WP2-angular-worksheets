@@ -3,9 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Car, CreateCarDto, UpdateCarDto } from '../models/car.model';
 
-
-
-
 @Injectable({
   providedIn: 'root',
 })
