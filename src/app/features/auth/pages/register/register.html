@@ -1,0 +1,57 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+  <h2>Register</h2>
+
+  @if (saving()) {
+  <mat-progress-bar mode="indeterminate" />
+  }
+
+  <!-- Name Field -->
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" placeholder="e.g. Joe Bloggs" />
+    @if (registerForm.controls.name.hasError('required')) {
+    <mat-error>Name is required</mat-error>
+    }
+    @if (registerForm.controls.name.hasError('blank')) {
+    <mat-error>Name cannot be only spaces</mat-error>
+    }
+  </mat-form-field>
+
+
+  <!-- Email Field -->
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" type="email" placeholder="e.g. joe@bloggs.com" />
+    @if (registerForm.controls.email.hasError('required')) {
+    <mat-error>Email is required</mat-error>
+    } @else if (registerForm.controls.email.hasError('email')) {
+    <mat-error>Enter a valid email address</mat-error>
+    }
+  </mat-form-field>
+
+
+  <!-- Password Field -->
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input matInput formControlName="password" type="password" />
+    <mat-hint>6 to 64 characters</mat-hint>
+    @if (registerForm.controls.password.hasError('required')) {
+    <mat-error>Password is required</mat-error>
+    } @else if (registerForm.controls.password.hasError('minlength')) {
+    <mat-error>Password must be at least 6 characters</mat-error>
+    } @else if (registerForm.controls.password.hasError('maxlength')) {
+    <mat-error>Password must be 64 characters or fewer</mat-error>
+    }
+  </mat-form-field>
+
+  <!-- Action Buttons -->
+  @if (saveError(); as message) { <p role="alert">{{ message }}</p> }
+  <div class="button-group">
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Registering...' : 'Register' }}
+    </button>
+    <a matButton routerLink="/cars">Cancel</a>
+  </div>
+
+
+</form>
