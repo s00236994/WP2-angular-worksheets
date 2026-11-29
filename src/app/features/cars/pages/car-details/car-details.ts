@@ -7,6 +7,7 @@ import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-car-details',
@@ -21,6 +22,10 @@ export class CarDetails {
   private readonly router = inject(Router);
 
   private snackBar = inject(MatSnackBar);
+
+  private authService = inject(AuthCustomService);
+
+  isAuthenicated = this.authService.isAuthenticated;
 
   readonly id = input.required<string>();
 
@@ -49,7 +54,7 @@ export class CarDetails {
     });
   }
 
-   private openErrorSnackBar(message: string): void {
+  private openErrorSnackBar(message: string): void {
     this.snackBar.open(message, 'Dismiss', {
       duration: 15000,
       panelClass: ['error-snackbar']
