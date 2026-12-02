@@ -1,10 +1,11 @@
 <h1>2026 Client Application for Worksheets</h1>
 
 @if (auth.isAuthenticated()) {
-  <span>{{ auth.currentUser()?.name }}</span>
-  <button mat-button (click)="auth.logout()">Logout</button>
+<span>{{ auth.currentUser()?.name }}</span>
+<button mat-button (click)="auth.logout()">Logout</button>
+<button mat-button (click)="auth.logoutAll()">Logout all devices</button>
 } @else {
-  <a mat-button routerLink="/login">Login</a>
+<a mat-button routerLink="/login">Login</a>
 }
 
 <router-outlet />

@@ -69,6 +69,15 @@ export class AuthCustomService {
     this.router.navigate(['/login']);
   }
 
+  // Tell the API to delete every refresh token for this user
+  logoutAll(): void {
+    this.http
+      .post(`${this.apiUrl}/logout-all`, {}, { withCredentials: true })
+      .subscribe({ error: () => { } });
+
+    this.clearSession();
+    this.router.navigate(['/login']);
+  }
 
   private decodeToken(token: string): TokenPayload {
     const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
@@ -90,20 +99,21 @@ export class AuthCustomService {
     this._token.set(res.token);
     const payload = this.decodeToken(res.token);
     this._currentUser.set({
-      _id : payload.sub,
+      _id: payload.sub,
       name: payload.name,
-      email: payload.email});
+      email: payload.email
+    });
 
     this.scheduleRefresh(payload);
   }
 
-    private clearSession(): void {
+  private clearSession(): void {
     clearTimeout(this.refreshTimer);
     this._token.set(null);
     this._currentUser.set(null);
   }
 
-    // Swap the refresh-token cookie for a new access token.
+  // Swap the refresh-token cookie for a new access token.
   // Returns the new access token so the interceptor can retry the failed request.
   refresh(): Observable<string> {
     if (!this.refreshInProgress$) {
